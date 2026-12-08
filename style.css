@@ -89,6 +89,29 @@ h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.08; font-weight: 800; }
   font-size: 11px; font-weight: 700; background: #2f2f38; color: var(--text);
 }
 
+/* ---------- platforms ---------- */
+.platforms { padding: 8px 0 24px; }
+.platforms__title {
+  margin: 0 0 18px; text-align: center; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.platforms__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.platform {
+  --accent: var(--violet);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 22px 16px; border-radius: var(--radius);
+  background: var(--panel); border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+}
+.platform__name { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent); }
+.platform__url { font-size: 14px; color: var(--muted); }
+.platform--twitch { --accent: #a970ff; }
+.platform--kick { --accent: #53fc18; }
+.platform--wtv { --accent: var(--teal); }
+
 /* ---------- features ---------- */
 .features { padding: 40px 0 24px; }
 .feature {
@@ -147,6 +170,10 @@ h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.08; font-weight: 800; }
 @media (max-width: 560px) {
   .nav a { display: none; }
   .cards { grid-template-columns: 1fr; }
+  .platforms__list { gap: 10px; }
+  .platform { padding: 16px 8px; }
+  .platform__name { font-size: 20px; }
+  .platform__url { font-size: 12px; }
   .store { width: 100%; }
   .muted { margin-left: 0; }
 }
