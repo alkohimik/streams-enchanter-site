@@ -1,7 +1,7 @@
 // Store links: paste the listing URLs here once the extension is published.
 // While a link is empty its button says "Coming soon" and is not clickable.
 const STORE_LINKS = {
-  chrome: '',  // https://chromewebstore.google.com/detail/...
+  chrome: 'https://chromewebstore.google.com/detail/streams-enchanter/idmnghgkcmlidekefklpejcebodcella',
   firefox: '', // https://addons.mozilla.org/firefox/addon/...
 };
 
