@@ -25,10 +25,6 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
 
-/* Bilingual content: every phrase exists in both languages, CSS shows one. */
-html[data-lang="ru"] [lang="en"],
-html[data-lang="en"] [lang="ru"] { display: none !important; }
-
 .wrap { width: min(1120px, 100% - 48px); margin: 0 auto; }
 
 /* ---------- header ---------- */
@@ -44,12 +40,12 @@ html[data-lang="en"] [lang="ru"] { display: none !important; }
 .nav { display: flex; align-items: center; gap: 24px; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
 .nav a:hover { color: var(--text); }
-.lang {
+.nav .lang {
   font: inherit; font-size: 13px; font-weight: 700; color: var(--text);
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-  padding: 5px 10px; cursor: pointer;
+  padding: 5px 10px; cursor: pointer; text-decoration: none;
 }
-.lang:hover { border-color: var(--violet); }
+.nav .lang:hover { border-color: var(--violet); }
 
 /* ---------- hero ---------- */
 .hero { padding: 88px 0 72px; }

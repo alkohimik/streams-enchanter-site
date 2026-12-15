@@ -1,29 +1,71 @@
 <!DOCTYPE html>
-<html lang="ru" data-lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Streams Enchanter — эмоуты BTTV, 7TV, FFZ и медиа в чатах Twitch, Kick и W.TV</title>
-  <meta name="description" content="Расширение для Chrome и Firefox: эмоуты BetterTTV, 7TV и FrankerFaceZ, картинки и видео из ссылок, пикер эмоутов и галерея медиа в чатах Twitch, Kick и W.TV.">
-  <meta property="og:title" content="Streams Enchanter">
-  <meta property="og:description" content="BTTV, 7TV and FFZ emotes, an emote picker with a media gallery and inline media from links in Twitch, Kick and W.TV chats.">
-  <meta property="og:image" content="assets/icon.png">
+  <title>Streams Enchanter</title>
+  <meta name="description" content="Browser extension for Chrome and Firefox: see images, GIFs and videos from links right in Twitch chat, plus BetterTTV, 7TV and FrankerFaceZ emotes and an emote picker. Works on Kick and W.TV too.">
+  <link rel="canonical" href="https://alkohimik.github.io/streams-enchanter-site/">
+  <link rel="alternate" hreflang="en" href="https://alkohimik.github.io/streams-enchanter-site/">
+  <link rel="alternate" hreflang="ru" href="https://alkohimik.github.io/streams-enchanter-site/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://alkohimik.github.io/streams-enchanter-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Streams Enchanter">
+  <meta property="og:title" content="Streams Enchanter: images and emotes in Twitch chat">
+  <meta property="og:description" content="See images, GIFs and videos from links right in Twitch chat, plus BTTV, 7TV and FFZ emotes and an emote picker. Chrome and Firefox.">
+  <meta property="og:url" content="https://alkohimik.github.io/streams-enchanter-site/">
+  <meta property="og:image" content="https://alkohimik.github.io/streams-enchanter-site/assets/icon.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // First visit from a Russian-language browser: the Russian page, unless English was chosen before.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) { /* storage off */ }
+      var ru = saved ? saved === 'ru' : /^(ru|uk|be|kk)\b/i.test(navigator.language || '');
+      if (ru) location.replace('ru/' + location.hash);
+    })();
+  </script>
   <script src="main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Streams Enchanter",
+    "applicationCategory": "BrowserApplication",
+    "applicationSubCategory": "Browser extension",
+    "operatingSystem": "Chrome, Edge, Brave, Opera, Yandex Browser, Firefox",
+    "description": "Browser extension that shows images, GIFs and videos from links right in Twitch, Kick and W.TV chat, and adds BetterTTV, 7TV and FrankerFaceZ emotes with an emote picker.",
+    "url": "https://alkohimik.github.io/streams-enchanter-site/",
+    "image": "https://alkohimik.github.io/streams-enchanter-site/assets/icon.png",
+    "screenshot": "https://alkohimik.github.io/streams-enchanter-site/assets/media.png",
+    "downloadUrl": [
+      "https://chromewebstore.google.com/detail/streams-enchanter/idmnghgkcmlidekefklpejcebodcella",
+      "https://addons.mozilla.org/firefox/addon/streams-enchanter/"
+    ],
+    "sameAs": [
+      "https://chromewebstore.google.com/detail/streams-enchanter/idmnghgkcmlidekefklpejcebodcella",
+      "https://addons.mozilla.org/firefox/addon/streams-enchanter/"
+    ],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
   <header class="top">
     <div class="wrap top__row">
-      <a class="logo" href="#">
+      <a class="logo" href="./">
         <img src="assets/icon.png" alt="" width="32" height="32">
         <span>Streams Enchanter</span>
       </a>
       <nav class="nav">
-        <a href="#features"><span lang="ru">Возможности</span><span lang="en">Features</span></a>
-        <a href="#install"><span lang="ru">Установка</span><span lang="en">Install</span></a>
-        <a href="privacy.html"><span lang="ru">Приватность</span><span lang="en">Privacy</span></a>
-        <button class="lang" type="button" data-lang-toggle aria-label="Switch language / Сменить язык">EN</button>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="lang" href="ru/" hreflang="ru" lang="ru" data-lang-switch="ru" aria-label="Русская версия">RU</a>
       </nav>
     </div>
   </header>
@@ -33,21 +75,15 @@
       <div class="wrap hero__grid">
         <div>
           <p class="eyebrow">Twitch · Kick · W.TV</p>
-          <h1>
-            <span lang="ru">Эмоуты и медиа прямо в&nbsp;чате стрима</span>
-            <span lang="en">Emotes and media right in the stream chat</span>
-          </h1>
-          <p class="lead">
-            <span lang="ru">BetterTTV, 7TV и FrankerFaceZ, картинки и видео из ссылок и удобный пикер эмоутов — одинаково на трёх сайтах.</span>
-            <span lang="en">BetterTTV, 7TV and FrankerFaceZ, images and video from links and a handy emote picker — the same on all three sites.</span>
-          </p>
+          <h1>Images, GIFs and emotes right in Twitch chat</h1>
+          <p class="lead">See images and videos from links right in the stream chat, with BetterTTV, 7TV and FrankerFaceZ emotes and a handy emote picker. The same on Twitch, Kick and W.TV.</p>
           <div class="stores">
             <a class="store" data-store="chrome" href="#install">
               <span class="store__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
               </span>
               <span class="store__text">
-                <small><span lang="ru">Установить из</span><span lang="en">Get it on</span></small>
+                <small>Get it on</small>
                 Chrome Web Store
               </span>
             </a>
@@ -56,37 +92,29 @@
                 <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10c0-1.5-.3-2.9-.9-4.2-.4 1.2-1.4 2-2.6 2.2A6 6 0 0 0 12 6c1.5-.8 2.3-2.4 2-4h-2Z" fill="currentColor"/></svg>
               </span>
               <span class="store__text">
-                <small><span lang="ru">Установить из</span><span lang="en">Get it on</span></small>
+                <small>Get it on</small>
                 Firefox Add-ons
               </span>
             </a>
           </div>
-          <p class="note">
-            <span lang="ru">Chrome, Edge, Brave, Opera, Яндекс Браузер и Firefox 128+.</span>
-            <span lang="en">Chrome, Edge, Brave, Opera, Yandex Browser and Firefox 128+.</span>
-          </p>
+          <p class="note">Chrome, Edge, Brave, Opera, Yandex Browser and Firefox 128+.</p>
         </div>
         <div class="hero__shot">
-          <img src="assets/emotes.png" width="362" height="474" alt="Emote picker">
+          <img src="assets/emotes.png" width="362" height="474" alt="Emote picker with BTTV, 7TV and FFZ emotes in Twitch chat">
         </div>
       </div>
     </section>
 
     <section class="platforms" aria-labelledby="platforms-title">
       <div class="wrap">
-        <h2 class="platforms__title" id="platforms-title">
-          <span lang="ru">Работает на</span><span lang="en">Works on</span>
-        </h2>
+        <h2 class="platforms__title" id="platforms-title">Works on</h2>
         <ul class="platforms__list">
           <li>
             <a class="platform platform--twitch" href="https://www.twitch.tv" target="_blank" rel="noopener">
               <span class="platform__logo"><img src="assets/twitch_tv.png" width="64" height="64" alt=""></span>
               <span class="platform__body">
                 <span class="platform__name">Twitch <span class="platform__url">twitch.tv</span></span>
-                <span class="platform__desc">
-                  <span lang="ru">BTTV, 7TV и FFZ, чат записей, закрепы, стрим вместо рекламы</span>
-                  <span lang="en">BTTV, 7TV and FFZ, VOD chat, pinned messages, stream instead of ads</span>
-                </span>
+                <span class="platform__desc">BTTV, 7TV and FFZ, VOD chat, pinned messages, stream instead of ads</span>
               </span>
             </a>
           </li>
@@ -95,10 +123,7 @@
               <span class="platform__logo"><img src="assets/kick.png" width="64" height="64" alt=""></span>
               <span class="platform__body">
                 <span class="platform__name">Kick <span class="platform__url">kick.com</span></span>
-                <span class="platform__desc">
-                  <span lang="ru">7TV канала и эмоуты Twitch-аккаунта стримера</span>
-                  <span lang="en">The channel's 7TV plus the streamer's Twitch emotes</span>
-                </span>
+                <span class="platform__desc">The channel's 7TV plus the streamer's Twitch emotes</span>
               </span>
             </a>
           </li>
@@ -107,10 +132,7 @@
               <span class="platform__logo"><img src="assets/w_tv.png" width="64" height="64" alt=""></span>
               <span class="platform__body">
                 <span class="platform__name">W.TV <span class="platform__url">w.tv</span></span>
-                <span class="platform__desc">
-                  <span lang="ru">Глобальные эмоуты и эмоуты привязанных каналов</span>
-                  <span lang="en">Global emotes plus emotes of linked channels</span>
-                </span>
+                <span class="platform__desc">Global emotes plus emotes of linked channels</span>
               </span>
             </a>
           </li>
@@ -122,92 +144,81 @@
       <div class="wrap">
         <article class="feature">
           <div class="feature__text">
-            <h2>
-              <span lang="ru">Картинки и видео из ссылок</span>
-              <span lang="en">Images and video from links</span>
-            </h2>
+            <h2>Images and videos from links in chat</h2>
             <ul>
-              <li><span lang="ru">Вложения Discord, imgur, Tenor, Giphy, ibb и любые прямые ссылки на файлы показываются прямо в чате.</span><span lang="en">Discord attachments, imgur, Tenor, Giphy, ibb and any direct file link are shown right in the chat.</span></li>
-              <li><span lang="ru">TikTok — во встроенном плеере, vdo.ninja — по кнопке «Load stream».</span><span lang="en">TikTok plays in the embedded player, vdo.ninja loads with a "Load stream" button.</span></li>
-              <li><span lang="ru">Длинные ссылки — в две строки, с кнопками Copy, See full и Download.</span><span lang="en">Long links take two lines, with Copy, See full and Download buttons.</span></li>
+              <li>Discord attachments, imgur, Tenor, Giphy, ibb and any direct file link are shown as images, GIFs, video or audio right in the chat.</li>
+              <li>TikTok plays in the embedded player, vdo.ninja loads with a "Load stream" button.</li>
+              <li>Streamer mode: images and videos stay blurred until you click Reveal, so nothing shows up on stream by surprise.</li>
+              <li>Long links take two lines, with Copy, See full and Download buttons.</li>
             </ul>
           </div>
-          <div class="feature__shot"><img src="assets/media.png" width="357" height="656" alt="Media in chat" loading="lazy"></div>
+          <div class="feature__shot"><img src="assets/media.png" width="357" height="656" alt="Images and videos from links shown in Twitch chat" loading="lazy"></div>
         </article>
 
         <article class="feature feature--flip">
           <div class="feature__text">
-            <h2>
-              <span lang="ru">Пикер эмоутов в каждом чате</span>
-              <span lang="en">Emote picker in every chat</span>
-            </h2>
+            <h2>Emote picker in every chat</h2>
             <ul>
-              <li><span lang="ru">Кнопка в поле ввода на Twitch, Kick и W.TV.</span><span lang="en">A button in the chat input on Twitch, Kick and W.TV.</span></li>
-              <li><span lang="ru">Поиск, «Избранное» и «Часто используемые» — только с эмоутами, которые есть на текущем канале.</span><span lang="en">Search, Favorites and Frequently used — showing only emotes the current channel has.</span></li>
-              <li><span lang="ru">Привязка эмоутов любого канала Twitch или Kick к текущему — удобно для W.TV и рестримов.</span><span lang="en">Link emotes of any Twitch or Kick channel to the current one — handy for W.TV and restreams.</span></li>
+              <li>A button in the chat input on Twitch, Kick and W.TV.</li>
+              <li>Search, Favorites and Frequently used, showing only emotes the current channel has.</li>
+              <li>Link emotes of any Twitch or Kick channel to the current one, handy for W.TV and restreams.</li>
             </ul>
           </div>
-          <div class="feature__shot"><img src="assets/emotes.png" width="362" height="474" alt="Emote picker" loading="lazy"></div>
+          <div class="feature__shot"><img src="assets/emotes.png" width="362" height="474" alt="BTTV, 7TV and FFZ emote picker" loading="lazy"></div>
         </article>
 
         <article class="feature">
           <div class="feature__text">
-            <h2>
-              <span lang="ru">Галерея медиа</span>
-              <span lang="en">Media gallery</span>
-            </h2>
+            <h2>Media gallery</h2>
             <ul>
-              <li><span lang="ru">Вкладка Gallery рядом с эмоутами: недавние картинки, GIF и видео из чата.</span><span lang="en">A Gallery tab next to the emotes: recent images, GIFs and videos from chat.</span></li>
-              <li><span lang="ru">Звёздочка на медиа в чате сохраняет его в «Избранное».</span><span lang="en">Star any media in chat to keep it in Favorites.</span></li>
-              <li><span lang="ru">Один клик — и ссылка уже в поле ввода.</span><span lang="en">One click puts the link in your chat input.</span></li>
+              <li>A Gallery tab next to the emotes: recent images, GIFs and videos from chat.</li>
+              <li>Star any media in chat to keep it in Favorites.</li>
+              <li>One click puts the link in your chat input.</li>
             </ul>
           </div>
-          <div class="feature__shot"><img src="assets/gallery.png" width="368" height="475" alt="Media gallery" loading="lazy"></div>
+          <div class="feature__shot"><img src="assets/gallery.png" width="368" height="475" alt="Gallery of images and GIFs from chat" loading="lazy"></div>
         </article>
 
         <article class="feature feature--flip">
           <div class="feature__text">
             <h2>Image to URL</h2>
             <ul>
-              <li><span lang="ru">Перетащите, вставьте или выберите картинку в окне расширения.</span><span lang="en">Drop, paste or pick an image in the extension popup.</span></li>
-              <li><span lang="ru">Получите ссылку ibb.co или imgur, готовую для чата.</span><span lang="en">Get an ibb.co or imgur link ready for chat.</span></li>
-              <li><span lang="ru">Работает с вашим бесплатным API-ключом сервиса.</span><span lang="en">Works with your own free API key for the service.</span></li>
+              <li>Drop, paste or pick an image in the extension popup.</li>
+              <li>Get an ibb.co or imgur link ready for chat.</li>
+              <li>Works with your own free API key for the service.</li>
             </ul>
           </div>
-          <div class="feature__shot"><img src="assets/upload.png" width="342" height="520" alt="Image to URL" loading="lazy"></div>
+          <div class="feature__shot"><img src="assets/upload.png" width="342" height="520" alt="Upload an image and get a link for chat" loading="lazy"></div>
         </article>
 
         <article class="feature">
           <div class="feature__text">
-            <h2>
-              <span lang="ru">Всё настраивается</span>
-              <span lang="en">Every feature is your choice</span>
-            </h2>
+            <h2>Every feature is your choice</h2>
             <ul>
-              <li><span lang="ru">Отдельные настройки для Twitch, Kick и W.TV.</span><span lang="en">Separate settings for Twitch, Kick and W.TV.</span></li>
-              <li><span lang="ru">Каждый сервис эмоутов включается отдельно.</span><span lang="en">Turn each emote service on or off.</span></li>
-              <li><span lang="ru">Изменения применяются сразу, без перезагрузки.</span><span lang="en">Changes apply instantly, no reload.</span></li>
+              <li>Separate settings for Twitch, Kick and W.TV.</li>
+              <li>Turn each emote service on or off.</li>
+              <li>Changes apply instantly, no reload.</li>
             </ul>
           </div>
-          <div class="feature__shot"><img src="assets/settings.png" width="330" height="373" alt="Settings" loading="lazy"></div>
+          <div class="feature__shot"><img src="assets/settings.png" width="330" height="373" alt="Extension settings" loading="lazy"></div>
         </article>
 
         <div class="cards">
           <div class="card">
-            <h3><span lang="ru">Карточка эмоута</span><span lang="en">Emote card</span></h3>
-            <p><span lang="ru">Наведите на смайл — увидите название, сервис и откуда он: с канала или глобальный.</span><span lang="en">Hover an emote to see its name, service and whether it is a channel or global one.</span></p>
+            <h3>Emote card</h3>
+            <p>Hover an emote to see its name, service and whether it is a channel or global one.</p>
           </div>
           <div class="card">
-            <h3><span lang="ru">Записи и закрепы</span><span lang="en">VODs and pins</span></h3>
-            <p><span lang="ru">На Twitch работает в чате записей и в закреплённых сообщениях.</span><span lang="en">On Twitch it also works in VOD chat replay and pinned messages.</span></p>
+            <h3>VODs and pins</h3>
+            <p>On Twitch it also works in VOD chat replay and pinned messages.</p>
           </div>
           <div class="card">
-            <h3><span lang="ru">Стрим вместо рекламы</span><span lang="en">Stream instead of ads</span></h3>
-            <p><span lang="ru">Во время рекламы «картинка в картинке» на Twitch стрим идёт в основном плеере со звуком, а реклама — без звука.</span><span lang="en">During Twitch picture-by-picture ads the stream plays in the main player with sound, the ad is muted.</span></p>
+            <h3>Stream instead of ads</h3>
+            <p>During Twitch picture-by-picture ads the stream plays in the main player with sound, the ad is muted.</p>
           </div>
           <div class="card">
-            <h3><span lang="ru">Zero-width эмоуты</span><span lang="en">Zero-width emotes</span></h3>
-            <p><span lang="ru">Эмоуты 7TV накладываются на предыдущий смайл, как в самом 7TV.</span><span lang="en">7TV overlay emotes stack on the previous emote, just like in 7TV.</span></p>
+            <h3>Zero-width emotes</h3>
+            <p>7TV overlay emotes stack on the previous emote, just like in 7TV.</p>
           </div>
         </div>
       </div>
@@ -215,18 +226,15 @@
 
     <section class="install" id="install">
       <div class="wrap install__box">
-        <h2><span lang="ru">Установить</span><span lang="en">Install</span></h2>
-        <p class="lead">
-          <span lang="ru">Бесплатно, без аккаунта и рекламы.</span>
-          <span lang="en">Free, no account, no ads.</span>
-        </p>
+        <h2>Install</h2>
+        <p class="lead">Free, no account, no ads.</p>
         <div class="stores stores--center">
           <a class="store" data-store="chrome" href="#install">
             <span class="store__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
             </span>
             <span class="store__text">
-              <small><span lang="ru">Установить из</span><span lang="en">Get it on</span></small>
+              <small>Get it on</small>
               Chrome Web Store
             </span>
           </a>
@@ -235,7 +243,7 @@
               <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10c0-1.5-.3-2.9-.9-4.2-.4 1.2-1.4 2-2.6 2.2A6 6 0 0 0 12 6c1.5-.8 2.3-2.4 2-4h-2Z" fill="currentColor"/></svg>
             </span>
             <span class="store__text">
-              <small><span lang="ru">Установить из</span><span lang="en">Get it on</span></small>
+              <small>Get it on</small>
               Firefox Add-ons
             </span>
           </a>
@@ -247,11 +255,8 @@
   <footer class="foot">
     <div class="wrap foot__row">
       <span>© <span data-year>2026</span> Streams Enchanter</span>
-      <a href="privacy.html"><span lang="ru">Политика конфиденциальности</span><span lang="en">Privacy policy</span></a>
-      <span class="muted">
-        <span lang="ru">Не связано с Twitch, Kick, W.TV, BetterTTV, 7TV и FrankerFaceZ.</span>
-        <span lang="en">Not affiliated with Twitch, Kick, W.TV, BetterTTV, 7TV or FrankerFaceZ.</span>
-      </span>
+      <a href="privacy.html">Privacy policy</a>
+      <span class="muted">Not affiliated with Twitch, Kick, W.TV, BetterTTV, 7TV or FrankerFaceZ.</span>
     </div>
   </footer>
 </body>
