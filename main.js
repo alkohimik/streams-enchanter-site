@@ -1,8 +1,8 @@
-// Store links: paste the listing URLs here once the extension is published.
-// While a link is empty its button says "Coming soon" and is not clickable.
+// Store links. While a link is empty its button says "Coming soon" and is not clickable.
+// The Firefox link has no locale in the path: addons.mozilla.org opens it in the visitor's language.
 const STORE_LINKS = {
   chrome: 'https://chromewebstore.google.com/detail/streams-enchanter/idmnghgkcmlidekefklpejcebodcella',
-  firefox: '', // https://addons.mozilla.org/firefox/addon/...
+  firefox: 'https://addons.mozilla.org/firefox/addon/streams-enchanter/',
 };
 
 (function () {
