@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://streams-enchanter.com/sitemap.xml
